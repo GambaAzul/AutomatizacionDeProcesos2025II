@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Centro de Capacitación Ultra-Automatizado</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+        :root {
+            --card: #101828;
+            --fondo-card-claro: #111b2b;
+            --borde-card: #1f2741;
+            --primario: #4cc9f0;
+            --primario-suave: #38b6ff;
+            --acento: #ffbe0b;
+            --texto: #e9edf7;
+            --texto-suave: #a7b0d4;
+            --error: #ff4d6a;
+            --ok: #4caf50;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top, #151b34 0, #050814 55%, #010309 100%);
+            color: var(--texto);
+        }
+
+        a {
+            color: var(--primario);
+            text-decoration: none;
+        }
+
+        .contenedor {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 16px 64px;
+        }
+
+        h1 {
+            font-size: 26px;
+            margin-bottom: 4px;
+        }
+
+        h2 {
+            font-size: 18px;
+            margin: 0 0 4px 0;
+        }
+
+        h3 {
+            font-size: 15px;
+            margin: 12px 0 4px;
+        }
+
+        p {
+            margin: 0 0 4px 0;
+            font-size: 13px;
+            color: var(--texto-suave);
+        }
+
+        .subtitulo {
+            font-size: 13px;
+            color: var(--texto-suave);
+            margin-bottom: 16px;
+        }
+
+        .tabs-macro {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .tab-macro {
+            border-radius: 999px;
+            border: 1px solid #26314b;
+            padding: 6px 14px;
+            font-size: 13px;
+            background: #050816;
+            color: var(--texto-suave);
+            cursor: pointer;
+        }
+
+        .tab-macro.activo {
+            background: linear-gradient(135deg, var(--primario), var(--primario-suave));
+            color: #030712;
+            border-color: transparent;
+        }
+
+        .fila-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .columna {
+            flex: 1 1 0;
+            min-width: 260px;
+        }
+
+        .tarjeta {
+            background: var(--card);
+            border-radius: 14px;
+            border: 1px solid var(--borde-card);
+            padding: 16px 18px;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+        }
+
+        .tarjeta-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .badge-endpoint {
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid #2b3450;
+            color: var(--texto-suave);
+            background: #020617;
+        }
+
+        label {
+            font-size: 13px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        textarea,
+        input[type="number"],
+        input[type="text"] {
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #28324c;
+            background: #020617;
+            color: var(--texto);
+            padding: 8px 10px;
+            font-size: 13px;
+            outline: none;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .fila-botones {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        button {
+            border-radius: 999px;
+            border: none;
+            padding: 8px 14px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .btn-primario {
+            background: linear-gradient(135deg, var(--primario), var(--primario-suave));
+            color: #020617;
+            font-weight: 500;
+        }
+
+        .btn-secundario {
+            background: #020617;
+            border: 1px solid #293454;
+            color: var(--texto-suave);
+        }
+
+        .estado-linea {
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .estado-linea.ok {
+            color: var(--ok);
+        }
+
+        .estado-linea.error {
+            color: var(--error);
+        }
+
+        .preview-contenedor {
+            max-height: 460px;
+            overflow-y: auto;
+            padding-right: 6px;
+        }
+
+        .preview-resumen {
+            margin-top: 12px;
+            padding-top: 8px;
+            border-top: 1px dashed #2f3a55;
+            font-size: 13px;
+        }
+
+        .bloque-json {
+            margin-top: 12px;
+            background: #020617;
+            border-radius: 10px;
+            border: 1px solid #26314b;
+            padding: 10px;
+            font-size: 11px;
+            color: #a5b4fc;
+            overflow-x: auto;
+        }
+
+        ul {
+            padding-left: 18px;
+            margin: 4px 0;
+        }
+
+        li {
+            font-size: 13px;
+        }
+
+        .macro-titulo {
+            margin-top: 24px;
+            margin-bottom: 6px;
+            font-size: 15px;
+        }
+
+        .macro-descripcion {
+            font-size: 12px;
+            color: var(--texto-suave);
+            margin-bottom: 10px;
+        }
+
+        .eventos-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 16px;
+            margin: 6px 0 10px;
+        }
+
+        .eventos-grid label {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .input-pequeno {
+            max-width: 140px;
+        }
+
+        .nota-input {
+            margin-top: 6px;
+        }
+
+        .link-descarga {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 12px;
+        }
+
+        @media (max-width: 900px) {
+            .fila-flex {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="contenedor">
+        <h1>Centro de Capacitación Ultra-Automatizado</h1>
+        <p class="subtitulo">
+            Demostrador de los cuatro macroprocesos: desde la captura del requerimiento hasta el dashboard de misión de control.
+        </p>
+
+        <div class="tabs-macro">
+            <button class="tab-macro activo" data-macro="1">Macro 1 · Interacción y definición</button>
+            <button class="tab-macro" data-macro="2">Macro 2 · Fabricación del contenido</button>
+            <button class="tab-macro" data-macro="3">Macro 3 · Entrega y administración</button>
+            <button class="tab-macro" data-macro="4">Macro 4 · Evolución y dashboard</button>
+        </div>
+
+        <section id="macro1">
+            <h2 class="macro-titulo">Macroproceso 1 · Interacción y definición</h2>
+            <p class="macro-descripcion">
+                Captura la necesidad del cliente, genera una propuesta estructurada de curso y la cotización estimada.
+            </p>
+
+            <div class="fila-flex">
+                <div class="columna">
+                    <div class="tarjeta">
+                        <div class="tarjeta-header">
+                            <div>
+                                <strong>Configurador de cursos con IA</strong>
+                                <p style="margin:0;font-size:12px;">
+                                    1. Captura la necesidad del cliente y genera una propuesta de curso.
+                                </p>
+                            </div>
+                            <span class="badge-endpoint">Endpoint: POST /macro1/propuesta</span>
+                        </div>
+
+                        <label for="descripcionNecesidad">1. Describe la necesidad de capacitación de tu equipo</label>
+                        <textarea id="descripcionNecesidad" placeholder="Ejemplo: Necesito un curso para mi equipo de soporte al cliente..."></textarea>
+
+                        <p style="margin-top:8px;">Este texto se envía a Gemini para extraer entidades, generar módulos y cotizar el curso.</p>
+
+                        <label for="numeroParticipantes" style="margin-top:10px;">
+                            2. Número estimado de participantes
+                        </label>
+                        <input type="number" id="numeroParticipantes" value="15" min="1" />
+
+                        <div class="fila-botones">
+                            <button id="btnGenerarPropuesta" class="btn-primario">Generar propuesta con IA</button>
+                            <button id="btnLimpiarFormulario" class="btn-secundario">Limpiar</button>
+                        </div>
+
+                        <div id="estadoMacro1" class="estado-linea">
+                            Esperando descripción del cliente.
+                        </div>
+
+                        <div id="idCursoActualEtiqueta" class="estado-linea" style="display:none;">
+                            ID interno del curso: <span id="idCursoActualTexto"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vista previa -->
+                <div class="columna">
+                    <div class="tarjeta">
+                        <div class="tarjeta-header">
+                            <div>
+                                <strong>Vista previa de la propuesta</strong>
+                                <p style="margin:0;font-size:12px;">Aquí aparece el syllabus, módulos, lecciones, cotización y entidades generados por la IA.</p>
+                            </div>
+                        </div>
+
+                        <div id="previewPropuesta" class="preview-contenedor">
+                            <p class="texto-estado">
+                                Aún no se ha generado ninguna propuesta. Completa la descripción y haz clic en
+                                <strong>“Generar propuesta con IA”</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="macro2">
+            <h2 class="macro-titulo">Macroproceso 2 · Fabricación del contenido</h2>
+            <p class="macro-descripcion">
+                A partir de la propuesta aprobada se materializa el curso: objetivos por lección, recursos y evaluaciones.
+            </p>
+
+            <div class="fila-flex">
+                <div class="columna">
+                    <div class="tarjeta">
+                        <div class="tarjeta-header">
+                            <div>
+                                <strong>Fabricar contenido del curso</strong>
+                                <p style="margin:0;font-size:12px;">
+                                    Este paso simula que el LMS fabrica todo el contenido del curso a partir del plan del Macro 1.
+                                </p>
+                            </div>
+                            <span class="badge-endpoint">POST /macro2/fabricar/{id_curso}</span>
+                        </div>
+
+                        <p style="font-size:12px;">
+                            Usa el último <strong>id_curso</strong> generado en el Macro 1. Si no hay ninguno, la interfaz te avisará.
+                        </p>
+
+                        <div class="fila-botones">
+                            <button id="btnFabricarContenido" class="btn-primario">Fabricar contenido</button>
+                            <button id="btnVerFabricacionBruta" class="btn-secundario">Ver JSON</button>
+                        </div>
+
+                        <div id="estadoMacro2" class="estado-linea">
+                            Curso listo para ser fabricado correctamente.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="columna">
+                    <div class="tarjeta">
+                        <div class="tarjeta-header">
+                            <strong>Resultado de la fabricación</strong>
+                        </div>
+
+                        <div id="resultadoMacro2" class="preview-contenedor">
+                            Aún no se ha fabricado ningún curso en esta sesión.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="macro3">
+            <h2 class="macro-titulo">Macroproceso 3 · Entrega y administración del aprendizaje</h2>
+            <p class="macro-descripcion">
+                Asignación de alumnos, registro de eventos (abandono, finalización, satisfacción) y consulta de estado.
+            </p>
+
+            <div class="fila-flex">
+                <div class="columna">
+                    <div class="tarjeta">
+                        <div class="tarjeta-header">
+                            <div>
+                                <strong>Asignar curso a alumnos de ejemplo</strong>
+                                <p style="margin:0;font-size:12px;">
+                                    Este botón simula que el curso se asigna automáticamente a un grupo de alumnos ficticios.
+                                </p>
+                            </div>
+                            <span class="badge-endpoint">POST /macro3/asignar</span>
+                        </div>
+
+                        <label for="numeroAlumnosAsignar">
+                            Número de alumnos a asignar en esta simulación
+                        </label>
+                        <input
+                            type="number"
+                            id="numeroAlumnosAsignar"
+                            class="input-pequeno"
+                            value="3"
+                            min="1"
+                        />
+                        <p style="font-size:12px;margin-top:4px;">
+                            No puede ser mayor al número estimado de participantes definido en el Macro 1.
+                        </p>
+
+                        <p style="font-size:12px;margin-top:6px;">
+                            Los alumnos se crean como Alumno 1, Alumno 2, etc., con correos tipo alumnoX@empresa.com.
+                        </p>
+
+                        <div class="fila-botones">
+                            <button id="btnAsignarAlumnos" class="btn-primario">Asignar curso</button>
+                        </div>
+
+                        <div id="estadoMacro3Asignacion" class="estado-linea">
+                            Curso listo para ser asignado una vez que esté fabricado en el Macro 2.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="columna">
+                    <div class="tarjeta">
+                        <div class="tarjeta-header">
+                            <div>
+                                <strong>Registrar eventos de aprendizaje</strong>
+                                <p style="margin:0;font-size:12px;">
+                                    Marca qué cosas pasaron en este curso: inicio, progreso, pagos fallidos y finalizaciones con nota.
+                                </p>
+                            </div>
+                            <span class="badge-endpoint">POST /macro3/evento</span>
+                        </div>
+
+                        <p style="font-size:12px;margin-bottom:4px;">
+                            Eventos a registrar en esta simulación:
+                        </p>
+
+                        <div class="eventos-grid">
+                            <label>
+                                <input type="checkbox" class="evento-check" data-tipo="inicio_curso" />
+                                Registrar inicio del curso
+                            </label>
+                            <label>
+                                <input type="checkbox" class="evento-check" data-tipo="leccion_completada" />
+                                Alumno completó el 25% del curso
+                            </label>
+                            <label>
+                                <input type="checkbox" class="evento-check" data-tipo="leccion_completada" />
+                                Alumno completó el 50% del curso
+                            </label>
+                            <label>
+                                <input type="checkbox" class="evento-check" data-tipo="leccion_completada" />
+                                Alumno completó el 75% del curso
+                            </label>
+                            <label>
+                                <input type="checkbox" class="evento-check" data-tipo="leccion_completada" />
+                                Lección clave completada (caso práctico importante)
+                            </label>
+                            <label>
+                                <input type="checkbox" class="evento-check" data-tipo="pago_fallido" />
+                                Pago fallido al intentar matricularse
+                            </label>
+                            <label>
+                                <input type="checkbox" class="evento-check" data-tipo="pago_fallido" />
+                                Pago fallido en renovación / siguiente cohorte
+                            </label>
+                            <label>
+                                <input type="checkbox" class="evento-check" data-tipo="soporte_l2" />
+                                Alumno abrió ticket por problemas de acceso
+                            </label>
+                            <label>
+                                <input type="checkbox" class="evento-check" data-tipo="soporte_l2" />
+                                Alumno abrió ticket por dudas de contenido
+                            </label>
+                            <label>
+                                <input type="checkbox" class="evento-check" data-tipo="soporte_l2" />
+                                Derivación al equipo de soporte de segundo nivel
+                            </label>
+                            <label>
+                                <input type="checkbox" class="evento-check" data-tipo="fin_curso" data-usa-nota="true" />
+                                Finalización del curso con nota (usa la nota de abajo)
+                            </label>
+                            <label>
+                                <input type="checkbox" class="evento-check" data-tipo="fin_curso" data-usa-nota="true" />
+                                Finalización con desempeño sobresaliente (alta nota)
+                            </label>
+                            <label>
+                                <input type="checkbox" class="evento-check" data-tipo="inicio_curso" />
+                                Alumno retomó el curso después de una pausa
+                            </label>
+                            <label>
+                                <input type="checkbox" class="evento-check" data-tipo="leccion_completada" />
+                                Sesión en vivo completada por el grupo
+                            </label>
+                            <label>
+                                <input type="checkbox" class="evento-check" data-tipo="fin_curso" />
+                                Finalización del curso sin nota registrada
+                            </label>
+                        </div>
+
+                        <div class="nota-input">
+                            <label for="notaFinalizaciones">
+                                Nota para las finalizaciones (0 a 20)
+                            </label>
+                            <input
+                                type="number"
+                                id="notaFinalizaciones"
+                                class="input-pequeno"
+                                value="18"
+                                min="0"
+                                max="20"
+                            />
+                        </div>
+
+                        <div class="fila-botones" style="margin-top:10px;">
+                            <button id="btnRegistrarEventosDemo" class="btn-primario">
+                                Registrar eventos seleccionados
+                            </button>
+                        </div>
+
+                        <div id="estadoMacro3Eventos" class="estado-linea">
+                            Aún no se han registrado eventos de aprendizaje en esta sesión.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="columna">
+                    <div class="tarjeta">
+                        <div class="tarjeta-header">
+                            <div>
+                                <strong>Estado consolidado del curso</strong>
+                                <p style="margin:0;font-size:12px;">
+                                    Resumen de inscripciones, completados, abandonos y satisfacción promedio.
+                                </p>
+                            </div>
+                            <span class="badge-endpoint">GET /macro3/estado/{id_curso}</span>
+                        </div>
+
+                        <div class="fila-botones">
+                            <button id="btnConsultarEstadoCurso" class="btn-secundario">
+                                Consultar estado actual
+                            </button>
+                        </div>
+
+                        <div id="resultadoMacro3Estado" class="preview-contenedor" style="margin-top:6px;">
+                            Aún no se ha consultado el estado del curso.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="macro4">
+            <h2 class="macro-titulo">Macroproceso 4 · Evolución y mantenimiento del ecosistema</h2>
+            <p class="macro-descripcion">
+                El dashboard de misión de control consolida la salud del sistema, métricas de negocio y cola de excepciones.
+            </p>
+
+            <div class="fila-flex">
+                <div class="columna">
+                    <div class="tarjeta">
+                        <div class="tarjeta-header">
+                            <div>
+                                <strong>Dashboard de misión de control</strong>
+                                <p style="margin:0;font-size:12px;">
+                                    Esta sección llama al backend para obtener un resumen listo para que lo revise el administrador.
+                                </p>
+                            </div>
+                            <span class="badge-endpoint">GET /macro4/dashboard</span>
+                        </div>
+
+                        <div class="fila-botones">
+                            <button id="btnActualizarDashboard" class="btn-primario">
+                                Actualizar dashboard
+                            </button>
+                        </div>
+
+                        <div id="estadoMacro4" class="estado-linea">
+                            Aún no se ha consultado el dashboard.
+                        </div>
+
+                        <a href="/reportes/historico/csv" class="link-descarga" target="_blank">
+                            Descargar historial de capacitaciones (CSV para Excel)
+                        </a>
+                    </div>
+                </div>
+
+                <div class="columna">
+                    <div class="tarjeta">
+                        <div class="tarjeta-header">
+                            <strong>Resumen general</strong>
+                        </div>
+                        <div id="dashboardResumen" class="preview-contenedor">
+                            Aún no hay datos del dashboard. Pulsa “Actualizar dashboard”.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="columna">
+                    <div class="tarjeta">
+                        <div class="tarjeta-header">
+                            <strong>Detalle en bruto (JSON)</strong>
+                        </div>
+                        <pre id="dashboardJson" class="bloque-json">
+Aún no hay JSON del dashboard.
+                        </pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
